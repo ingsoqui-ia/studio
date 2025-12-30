@@ -4,7 +4,7 @@ import { AppLayout } from '@/components/AppLayout';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Navaja Suiza para PDF',
+  title: 'Utilerias PDF',
   description: 'Tu conjunto de herramientas todo en uno para la manipulación de PDF.',
 };
 

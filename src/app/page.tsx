@@ -72,7 +72,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Navaja Suiza para PDF</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Utilerias PDF</h1>
         <p className="text-muted-foreground">
           Tu conjunto de herramientas todo en uno para la manipulación de PDF, directamente en tu navegador.
         </p>

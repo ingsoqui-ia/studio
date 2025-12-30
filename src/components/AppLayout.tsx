@@ -53,7 +53,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             >
               <Layers3 className="size-6 shrink-0 text-primary" />
               <span className="text-lg font-semibold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-                PDF Knife
+                PDF Util
               </span>
             </Link>
           </SidebarHeader>
@@ -81,7 +81,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md md:hidden">
             <Link href="/" className="flex items-center gap-2 font-semibold">
               <Layers3 className="h-6 w-6 text-primary" />
-              <span>PDF Knife</span>
+              <span>PDF Util</span>
             </Link>
             <SidebarTrigger>
               <Button size="icon" variant="outline">
