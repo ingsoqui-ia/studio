@@ -83,7 +83,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               <Layers3 className="h-6 w-6 text-primary" />
               <span>PDF Knife</span>
             </Link>
-            <SidebarTrigger asChild>
+            <SidebarTrigger>
               <Button size="icon" variant="outline">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle Menu</span>
