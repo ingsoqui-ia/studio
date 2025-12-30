@@ -7,7 +7,7 @@ import {
 import {
   Combine,
   Split,
-  FileShrink2,
+  FileMinus2,
   Signature,
   FileImage,
   Lock,
@@ -38,7 +38,7 @@ const tools: Tool[] = [
   },
   {
     href: '/compress',
-    icon: FileShrink2,
+    icon: FileMinus2,
     title: 'Compress PDF',
     description: 'Reduce file size while maintaining optimal quality.',
   },
