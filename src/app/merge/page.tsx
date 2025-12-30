@@ -45,7 +45,18 @@ export default function MergePage() {
   
   const handleDownload = () => {
     if (processedFile) {
-        toast({ title: 'Descargando archivo...', description: processedFile });
+      // En una aplicación real, este sería un enlace a un archivo real.
+      // Para esta demostración, creamos un archivo ficticio para descargar.
+      const blob = new Blob(['Este es un PDF unido de demostración.'], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = processedFile;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: 'Descargando archivo...', description: processedFile });
     }
   };
 

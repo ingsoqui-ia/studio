@@ -33,7 +33,16 @@ export default function ConvertPage() {
   
   const handleDownload = () => {
     if (processedFile) {
-        toast({ title: 'Descargando archivo...', description: processedFile });
+      const blob = new Blob(['Este es un archivo ZIP de demostración con imágenes TIF.'], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = processedFile;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: 'Descargando archivo...', description: processedFile });
     }
   };
   

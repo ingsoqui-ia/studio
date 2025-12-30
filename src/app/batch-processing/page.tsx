@@ -90,7 +90,16 @@ export default function BatchProcessingPage() {
 
   const handleDownload = () => {
     if (result) {
-        toast({ title: 'Descargando archivos...', description: 'procesados.zip' });
+      const blob = new Blob(['Este es un archivo ZIP de demostración con archivos procesados.'], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'procesados.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: 'Descargando archivos...', description: 'procesados.zip' });
     }
   };
 

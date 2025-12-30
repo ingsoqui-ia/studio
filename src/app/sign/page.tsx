@@ -49,7 +49,16 @@ export default function SignPage() {
   
   const handleDownload = () => {
     if (processedFile) {
-        toast({ title: 'Descargando archivo...', description: processedFile });
+      const blob = new Blob(['Este es un PDF firmado de demostración.'], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = processedFile;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: 'Descargando archivo...', description: processedFile });
     }
   };
   
@@ -143,8 +152,8 @@ export default function SignPage() {
                     <Image
                       src="https://picsum.photos/seed/pdfdoc/800/1100"
                       alt="Vista previa del PDF"
-                      layout="fill"
-                      objectFit="contain"
+                      fill
+                      style={{objectFit: 'contain'}}
                       data-ai-hint="página de documento"
                     />
                     {getSignatureUrl() && (
@@ -154,7 +163,7 @@ export default function SignPage() {
                           alt="Vista previa de la firma"
                           width={150}
                           height={75}
-                          objectFit="contain"
+                          style={{objectFit: 'contain'}}
                         />
                       </div>
                     )}

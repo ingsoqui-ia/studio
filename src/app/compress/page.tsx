@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Download, Loader2 } from 'lucide-react';
+import { Download, Loader2, FileMinus2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FileDropzone } from '@/components/FileDropzone';
 import { ToolPageWrapper } from '@/components/ToolPageWrapper';
@@ -38,7 +38,16 @@ export default function CompressPage() {
   
   const handleDownload = () => {
     if (processedFile) {
-        toast({ title: 'Descargando archivo...', description: processedFile });
+      const blob = new Blob(['Este es un archivo ZIP de demostración con PDFs comprimidos.'], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = processedFile;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: 'Descargando archivo...', description: processedFile });
     }
   };
   
@@ -84,7 +93,7 @@ export default function CompressPage() {
 
         {processedFile ? (
            <Alert>
-            <Download className="h-4 w-4" />
+            <FileMinus2 className="h-4 w-4" />
             <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>
               Tus archivos PDF han sido comprimidos.
