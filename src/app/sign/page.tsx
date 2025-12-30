@@ -47,6 +47,12 @@ export default function SignPage() {
     setIsProcessing(false);
   };
   
+  const handleDownload = () => {
+    if (processedFile) {
+        toast({ title: 'Descargando archivo...', description: processedFile });
+    }
+  };
+  
   const reset = () => {
     setPdfFile([]);
     setSignatureFile([]);
@@ -72,7 +78,7 @@ export default function SignPage() {
             <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>Tu documento ha sido firmado.</AlertDescription>
             <div className="mt-4 flex gap-2">
-              <Button>
+              <Button onClick={handleDownload}>
                 <Download className="mr-2 h-4 w-4" />
                 Descargar PDF Firmado
               </Button>

@@ -52,6 +52,12 @@ export default function SecurePage() {
     setIsProcessing(false);
   };
   
+  const handleDownload = () => {
+    if (processedFile) {
+        toast({ title: 'Descargando archivo...', description: processedFile });
+    }
+  };
+  
   const reset = () => {
     setFiles([]);
     setPassword('');
@@ -119,7 +125,7 @@ export default function SecurePage() {
               Tu PDF ha sido protegido con una contraseña.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
-               <Button>
+               <Button onClick={handleDownload}>
                 <Download className="mr-2 h-4 w-4" />
                 Descargar PDF Protegido
               </Button>

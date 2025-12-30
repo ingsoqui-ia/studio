@@ -31,6 +31,12 @@ export default function ConvertPage() {
     setIsProcessing(false);
   };
   
+  const handleDownload = () => {
+    if (processedFile) {
+        toast({ title: 'Descargando archivo...', description: processedFile });
+    }
+  };
+  
   const reset = () => {
     setFiles([]);
     setProcessedFile(null);
@@ -59,7 +65,7 @@ export default function ConvertPage() {
               Tu PDF ha sido convertido a imágenes TIF.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
-               <Button>
+               <Button onClick={handleDownload}>
                 <Download className="mr-2 h-4 w-4" />
                 Descargar Imágenes TIF
               </Button>

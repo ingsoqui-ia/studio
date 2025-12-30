@@ -36,6 +36,12 @@ export default function CompressPage() {
     setIsProcessing(false);
   };
   
+  const handleDownload = () => {
+    if (processedFile) {
+        toast({ title: 'Descargando archivo...', description: processedFile });
+    }
+  };
+  
   const reset = () => {
     setFiles([]);
     setProcessedFile(null);
@@ -84,7 +90,7 @@ export default function CompressPage() {
               Tus archivos PDF han sido comprimidos.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
-               <Button>
+               <Button onClick={handleDownload}>
                 <Download className="mr-2 h-4 w-4" />
                 Descargar Archivos Comprimidos
               </Button>

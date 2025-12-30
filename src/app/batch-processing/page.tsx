@@ -86,7 +86,13 @@ export default function BatchProcessingPage() {
         navigator.clipboard.writeText(result.log);
         toast({ title: '¡Registro copiado al portapapeles!' });
     }
-  }
+  };
+
+  const handleDownload = () => {
+    if (result) {
+        toast({ title: 'Descargando archivos...', description: 'procesados.zip' });
+    }
+  };
 
   return (
     <ToolPageWrapper
@@ -171,7 +177,7 @@ export default function BatchProcessingPage() {
                 </pre>
               </ScrollArea>
             </div>
-            <Button>
+            <Button onClick={handleDownload}>
               <Download className="mr-2 h-4 w-4" />
               Descargar Todos los Archivos Procesados
             </Button>

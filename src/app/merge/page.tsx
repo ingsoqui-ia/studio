@@ -42,6 +42,12 @@ export default function MergePage() {
     setProcessedFile('documento_unido.pdf');
     setIsProcessing(false);
   };
+  
+  const handleDownload = () => {
+    if (processedFile) {
+        toast({ title: 'Descargando archivo...', description: processedFile });
+    }
+  };
 
   const reset = () => {
     setFiles([]);
@@ -104,7 +110,7 @@ export default function MergePage() {
               Tus PDFs han sido unidos.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
-               <Button>
+               <Button onClick={handleDownload}>
                 <Download className="mr-2 h-4 w-4" />
                 Descargar PDF Unido
               </Button>
