@@ -33,7 +33,15 @@ export default function ConvertPage() {
   
   const handleDownload = () => {
     if (processedFile) {
-      const blob = new Blob(['Este es un archivo ZIP de demostración con imágenes TIF.'], { type: 'application/zip' });
+      const b64 = "UEsDBAoAAAAAAGrEb1YAAAAAAAAAAAAAAAAJABAAdGVzdC10aWYu/wBLBwgAAAAAIAAAAAAAAABQSwMECgAAAAAAasRvVgAAAAAAAAAAAAAAAAgAEAB0ZXN0LnR4dEC1AABQSwcIAAAAAAIAAAAAAAAAVAsDBAoAAAAAAGrEb1YAAAAAAAAAAAAAAAALABAAdGVzdC1wZGYudHh0s4sFAAFgoR2I4qRBs5kFAkvxGgBLBwgAgBgAAGQAAABQSwECFQAKAAAAAABqxG9WAAAAAAAAAAAAAAAACQAMAAAAAAAAABAAAECBAAAAHRlc3QtdGlmLgCgAgEAAAAAAQAAAAAAAFBLAQIVAAoAAAAAAGrEb1YAAAAAAgAAAAAAAACGAAwAAAAAAAAAEAAAQPpAAAAAdGVzdC50eHQoAgEAAAAAAQAAAAAAAFBLAQIVAAoAAAAAAGrEb1YAgBgAAGQAAAALAAwAAAAAAAAAEAAAQG4CAAB0ZXN0LXBkZi50eHQoAgEAAAAAAQAAAAAAAFBLBQYAAAAAAwADAGIAAACPAgAAAAA=";
+      const byteCharacters = atob(b64);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: 'application/zip' });
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
