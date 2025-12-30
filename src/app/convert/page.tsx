@@ -18,8 +18,8 @@ export default function ConvertPage() {
     if (files.length === 0) {
       toast({
         variant: 'destructive',
-        title: 'No file selected',
-        description: 'Please upload a PDF file to convert.',
+        title: 'No se ha seleccionado ningún archivo',
+        description: 'Por favor, sube un archivo PDF para convertir.',
       });
       return;
     }
@@ -27,7 +27,7 @@ export default function ConvertPage() {
     setIsProcessing(true);
     setProcessedFile(null);
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    setProcessedFile('converted_images.zip');
+    setProcessedFile('imagenes_convertidas.zip');
     setIsProcessing(false);
   };
   
@@ -38,8 +38,8 @@ export default function ConvertPage() {
 
   return (
     <ToolPageWrapper
-      title="Convert PDF to TIF"
-      description="Transform each page of your PDF into a high-quality TIF image file."
+      title="Convertir PDF a TIF"
+      description="Transforma cada página de tu PDF en un archivo de imagen TIF de alta calidad."
     >
       <div className="space-y-6">
         {!processedFile && (
@@ -54,24 +54,24 @@ export default function ConvertPage() {
         {processedFile ? (
           <Alert>
             <Download className="h-4 w-4" />
-            <AlertTitle>Success!</AlertTitle>
+            <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>
-              Your PDF has been converted to TIF images.
+              Tu PDF ha sido convertido a imágenes TIF.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
                <Button>
                 <Download className="mr-2 h-4 w-4" />
-                Download TIF Images
+                Descargar Imágenes TIF
               </Button>
               <Button variant="outline" onClick={reset}>
-                Convert Another
+                Convertir Otro
               </Button>
             </div>
           </Alert>
         ) : (
           <Button onClick={handleConvert} disabled={isProcessing || files.length === 0}>
             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Convert to TIF
+            Convertir a TIF
           </Button>
         )}
       </div>

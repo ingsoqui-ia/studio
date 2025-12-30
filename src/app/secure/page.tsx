@@ -23,24 +23,24 @@ export default function SecurePage() {
     if (files.length === 0) {
       toast({
         variant: 'destructive',
-        title: 'No file selected',
-        description: 'Please upload a PDF file to secure.',
+        title: 'No se ha seleccionado ningún archivo',
+        description: 'Por favor, sube un archivo PDF para proteger.',
       });
       return;
     }
     if (!password) {
       toast({
         variant: 'destructive',
-        title: 'Password required',
-        description: 'Please enter a password.',
+        title: 'Se requiere contraseña',
+        description: 'Por favor, introduce una contraseña.',
       });
       return;
     }
     if (password !== confirmPassword) {
       toast({
         variant: 'destructive',
-        title: 'Passwords do not match',
-        description: 'Please ensure both passwords are the same.',
+        title: 'Las contraseñas no coinciden',
+        description: 'Por favor, asegúrate de que ambas contraseñas sean iguales.',
       });
       return;
     }
@@ -48,7 +48,7 @@ export default function SecurePage() {
     setIsProcessing(true);
     setProcessedFile(null);
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    setProcessedFile('protected_document.pdf');
+    setProcessedFile('documento_protegido.pdf');
     setIsProcessing(false);
   };
   
@@ -61,8 +61,8 @@ export default function SecurePage() {
 
   return (
     <ToolPageWrapper
-      title="Secure PDF"
-      description="Add password protection to your PDF files to prevent unauthorized access."
+      title="Proteger PDF"
+      description="Añade protección con contraseña a tus archivos PDF para evitar el acceso no autorizado."
     >
       <div className="space-y-6">
         {!processedFile && (
@@ -77,7 +77,7 @@ export default function SecurePage() {
         {files.length > 0 && !processedFile && (
           <div className="grid max-w-sm gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="password">Set Password</Label>
+              <Label htmlFor="password">Establecer Contraseña</Label>
               <div className="relative">
                 <Input
                   id="password"
@@ -99,7 +99,7 @@ export default function SecurePage() {
               </div>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Label htmlFor="confirm-password">Confirmar Contraseña</Label>
               <Input
                 id="confirm-password"
                 type={showPassword ? 'text' : 'password'}
@@ -114,24 +114,24 @@ export default function SecurePage() {
         {processedFile ? (
           <Alert>
             <Download className="h-4 w-4" />
-            <AlertTitle>Success!</AlertTitle>
+            <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>
-              Your PDF has been secured with a password.
+              Tu PDF ha sido protegido con una contraseña.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
                <Button>
                 <Download className="mr-2 h-4 w-4" />
-                Download Secured PDF
+                Descargar PDF Protegido
               </Button>
               <Button variant="outline" onClick={reset}>
-                Secure Another
+                Proteger Otro
               </Button>
             </div>
           </Alert>
         ) : (
           <Button onClick={handleSecure} disabled={isProcessing || files.length === 0}>
             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Protect PDF
+            Proteger PDF
           </Button>
         )}
       </div>

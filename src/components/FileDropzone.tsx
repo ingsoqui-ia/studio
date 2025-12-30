@@ -65,17 +65,17 @@ export function FileDropzone({
         <div>
           <p className="font-semibold text-foreground">
             {isDragActive
-              ? 'Drop the files here...'
-              : 'Drag & drop files here, or click to select'}
+              ? 'Suelta los archivos aquí...'
+              : 'Arrastra y suelta archivos aquí, o haz clic para seleccionar'}
           </p>
           <p className="text-sm text-muted-foreground">
-            PDF documents up to 100MB
+            Documentos PDF de hasta 100MB
           </p>
         </div>
       </div>
       {files.length > 0 && (
         <div className="space-y-2">
-          <h3 className="font-semibold text-foreground">Uploaded Files:</h3>
+          <h3 className="font-semibold text-foreground">Archivos Subidos:</h3>
           <ul className="space-y-2">
             {files.map((file, index) => (
               <li

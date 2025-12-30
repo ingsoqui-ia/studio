@@ -34,8 +34,8 @@ export default function SignPage() {
     if (pdfFile.length === 0 || signatureFile.length === 0) {
       toast({
         variant: 'destructive',
-        title: 'Missing files',
-        description: 'Please upload both a PDF and a signature image.',
+        title: 'Faltan archivos',
+        description: 'Por favor, sube tanto un PDF como una imagen de firma.',
       });
       return;
     }
@@ -43,7 +43,7 @@ export default function SignPage() {
     setIsProcessing(true);
     setProcessedFile(null);
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    setProcessedFile('signed_document.pdf');
+    setProcessedFile('documento_firmado.pdf');
     setIsProcessing(false);
   };
   
@@ -62,22 +62,22 @@ export default function SignPage() {
 
   return (
     <ToolPageWrapper
-      title="Sign PDF"
-      description="Easily add your signature to any PDF document. Upload your file, then upload and place your signature."
+      title="Firmar PDF"
+      description="Añade fácilmente tu firma a cualquier documento PDF. Sube tu archivo, luego sube y coloca tu firma."
     >
       <div className="space-y-6">
         {processedFile ? (
           <Alert>
             <Download className="h-4 w-4" />
-            <AlertTitle>Success!</AlertTitle>
-            <AlertDescription>Your document has been signed.</AlertDescription>
+            <AlertTitle>¡Éxito!</AlertTitle>
+            <AlertDescription>Tu documento ha sido firmado.</AlertDescription>
             <div className="mt-4 flex gap-2">
               <Button>
                 <Download className="mr-2 h-4 w-4" />
-                Download Signed PDF
+                Descargar PDF Firmado
               </Button>
               <Button variant="outline" onClick={reset}>
-                Sign Another
+                Firmar Otro
               </Button>
             </div>
           </Alert>
@@ -88,9 +88,9 @@ export default function SignPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <FileIcon className="h-5 w-5 text-primary" />
-                    Step 1: Upload PDF
+                    Paso 1: Subir PDF
                   </CardTitle>
-                  <CardDescription>Select the document you want to sign.</CardDescription>
+                  <CardDescription>Selecciona el documento que quieres firmar.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <FileDropzone
@@ -106,10 +106,10 @@ export default function SignPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Signature className="h-5 w-5 text-primary" />
-                    Step 2: Upload Signature
+                    Paso 2: Subir Firma
                   </CardTitle>
                   <CardDescription>
-                    Upload an image of your signature (.png recommended).
+                    Sube una imagen de tu firma (.png recomendado).
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -127,25 +127,25 @@ export default function SignPage() {
             {pdfFile.length > 0 && signatureFile.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle>Step 3: Position Signature</CardTitle>
+                  <CardTitle>Paso 3: Posicionar Firma</CardTitle>
                   <CardDescription>
-                    A preview of your signature placed on the document.
+                    Una vista previa de tu firma colocada en el documento.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="relative h-[500px] w-full rounded-md border bg-gray-200">
                     <Image
                       src="https://picsum.photos/seed/pdfdoc/800/1100"
-                      alt="PDF Preview"
+                      alt="Vista previa del PDF"
                       layout="fill"
                       objectFit="contain"
-                      data-ai-hint="document page"
+                      data-ai-hint="página de documento"
                     />
                     {getSignatureUrl() && (
                       <div className="absolute bottom-10 right-10">
                         <Image
                           src={getSignatureUrl()!}
-                          alt="Signature Preview"
+                          alt="Vista previa de la firma"
                           width={150}
                           height={75}
                           objectFit="contain"
@@ -162,7 +162,7 @@ export default function SignPage() {
               disabled={isProcessing || pdfFile.length === 0 || signatureFile.length === 0}
             >
               {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Apply Signature & Download
+              Aplicar Firma y Descargar
             </Button>
           </>
         )}

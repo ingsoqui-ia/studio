@@ -1,11 +1,11 @@
 'use server';
 
 /**
- * @fileOverview Batch processing workflow AI agent.
+ * @fileOverview Flujo de trabajo de IA para procesamiento por lotes.
  *
- * - batchProcessingWorkflow - A function that handles the batch processing of PDF files.
- * - BatchProcessingInput - The input type for the batchProcessingWorkflow function.
- * - BatchProcessingOutput - The return type for the batchProcessingWorkflow function.
+ * - batchProcessingWorkflow - Una función que maneja el procesamiento por lotes de archivos PDF.
+ * - BatchProcessingInput - El tipo de entrada para la función batchProcessingWorkflow.
+ * - BatchProcessingOutput - El tipo de retorno para la función batchProcessingWorkflow.
  */
 
 import {ai} from '@/ai/genkit';
@@ -15,17 +15,17 @@ const BatchProcessingInputSchema = z.object({
   instructions: z
     .string()
     .describe(
-      'A detailed instruction set for processing a batch of PDF documents.  The instructions should include the steps to be taken for each file, such as conversion, signing, and compression, along with any specific parameters or conditions for each step.'
+      'Un conjunto detallado de instrucciones para procesar un lote de documentos PDF. Las instrucciones deben incluir los pasos a seguir para cada archivo, como conversión, firma y compresión, junto con cualquier parámetro o condición específica para cada paso.'
     ),
-  fileList: z.array(z.string()).describe('An array of file paths for the PDF documents to be processed.'),
+  fileList: z.array(z.string()).describe('Un array de rutas de archivo para los documentos PDF a procesar.'),
 });
 export type BatchProcessingInput = z.infer<typeof BatchProcessingInputSchema>;
 
 const BatchProcessingOutputSchema = z.object({
   processedFiles: z
     .array(z.string())
-    .describe('An array of file paths for the processed PDF documents.'),
-  log: z.string().describe('A log of the operations performed during the batch processing.'),
+    .describe('Un array de rutas de archivo para los documentos PDF procesados.'),
+  log: z.string().describe('Un registro de las operaciones realizadas durante el procesamiento por lotes.'),
 });
 export type BatchProcessingOutput = z.infer<typeof BatchProcessingOutputSchema>;
 
@@ -37,13 +37,13 @@ const prompt = ai.definePrompt({
   name: 'batchProcessingPrompt',
   input: {schema: BatchProcessingInputSchema},
   output: {schema: BatchProcessingOutputSchema},
-  prompt: `You are an expert in document management and PDF processing.
+  prompt: `Eres un experto en gestión de documentos y procesamiento de PDF.
 
-You will receive a set of instructions and a list of PDF files.
-Your task is to process each file according to the instructions and generate a log of the operations performed.
+Recibirás un conjunto de instrucciones y una lista de archivos PDF.
+Tu tarea es procesar cada archivo de acuerdo con las instrucciones y generar un registro de las operaciones realizadas.
 
-Instructions: {{{instructions}}}
-File List: {{#each fileList}}{{{this}}}\n{{/each}}`,
+Instrucciones: {{{instructions}}}
+Lista de Archivos: {{#each fileList}}{{{this}}}\n{{/each}}`,
 });
 
 const batchProcessingFlow = ai.defineFlow(

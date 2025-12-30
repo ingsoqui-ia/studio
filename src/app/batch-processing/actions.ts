@@ -17,18 +17,18 @@ export async function processBatch(
 ): Promise<BatchProcessingOutput> {
   const validatedData = BatchProcessingInputSchema.parse(data);
 
-  // In a real application, you would handle file uploads to a storage bucket
-  // and pass the file paths to the workflow. Here, we pass the file names as placeholders.
+  // En una aplicación real, manejarías las subidas de archivos a un bucket de almacenamiento
+  // y pasarías las rutas de los archivos al flujo de trabajo. Aquí, pasamos los nombres de los archivos como placeholders.
   const result = await batchProcessingWorkflow(validatedData);
 
-  // Simulate file processing for demonstration
+  // Simula el procesamiento de archivos para la demostración
   const processedFiles = validatedData.fileList.map(
-    (fileName) => `processed_${fileName}`
+    (fileName) => `procesado_${fileName}`
   );
 
   return {
     ...result,
     processedFiles: result.processedFiles.length > 0 ? result.processedFiles : processedFiles,
-    log: result.log || 'AI simulation complete. Processed files generated based on instructions.'
+    log: result.log || 'Simulación de IA completa. Archivos procesados generados según las instrucciones.'
   };
 }

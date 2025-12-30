@@ -29,14 +29,14 @@ import {
 } from 'lucide-react';
 
 const menuItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutGrid },
-  { href: '/merge', label: 'Merge PDFs', icon: Combine },
-  { href: '/split', label: 'Split PDF', icon: Split },
-  { href: '/compress', label: 'Compress PDF', icon: FileMinus2 },
-  { href: '/sign', label: 'Sign PDF', icon: Signature },
-  { href: '/convert', label: 'Convert to TIF', icon: FileImage },
-  { href: '/secure', label: 'Secure PDF', icon: Lock },
-  { href: '/batch-processing', label: 'Batch Processing', icon: Workflow },
+  { href: '/', label: 'Panel', icon: LayoutGrid },
+  { href: '/merge', label: 'Unir PDFs', icon: Combine },
+  { href: '/split', label: 'Dividir PDF', icon: Split },
+  { href: '/compress', label: 'Comprimir PDF', icon: FileMinus2 },
+  { href: '/sign', label: 'Firmar PDF', icon: Signature },
+  { href: '/convert', label: 'Convertir a TIF', icon: FileImage },
+  { href: '/secure', label: 'Proteger PDF', icon: Lock },
+  { href: '/batch-processing', label: 'Procesamiento por Lotes', icon: Workflow },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {

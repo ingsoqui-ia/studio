@@ -23,8 +23,8 @@ export default function CompressPage() {
     if (files.length === 0) {
       toast({
         variant: 'destructive',
-        title: 'No files selected',
-        description: 'Please upload at least one PDF file to compress.',
+        title: 'No se han seleccionado archivos',
+        description: 'Por favor, sube al menos un archivo PDF para comprimir.',
       });
       return;
     }
@@ -32,7 +32,7 @@ export default function CompressPage() {
     setIsProcessing(true);
     setProcessedFile(null);
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    setProcessedFile('compressed_documents.zip');
+    setProcessedFile('documentos_comprimidos.zip');
     setIsProcessing(false);
   };
   
@@ -43,8 +43,8 @@ export default function CompressPage() {
 
   return (
     <ToolPageWrapper
-      title="Compress PDF"
-      description="Reduce the size of your PDF files while maintaining the best possible quality for sharing and storage."
+      title="Comprimir PDF"
+      description="Reduce el tamaño de tus archivos PDF manteniendo la mejor calidad posible para compartir y almacenar."
     >
       <div className="space-y-6">
         {!processedFile && (
@@ -53,7 +53,7 @@ export default function CompressPage() {
         
         {files.length > 0 && !processedFile && (
           <div className="space-y-4">
-            <h3 className="font-semibold">Compression Level</h3>
+            <h3 className="font-semibold">Nivel de Compresión</h3>
             <RadioGroup
               value={level}
               onValueChange={(value: CompressionLevel) => setLevel(value)}
@@ -62,15 +62,15 @@ export default function CompressPage() {
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="low" id="low" />
-                <Label htmlFor="low">Basic Compression (Good Quality)</Label>
+                <Label htmlFor="low">Compresión Básica (Buena Calidad)</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="medium" id="medium" />
-                <Label htmlFor="medium">Recommended (Smaller Size)</Label>
+                <Label htmlFor="medium">Recomendada (Tamaño Más Pequeño)</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="high" id="high" />
-                <Label htmlFor="high">Extreme Compression (Smallest Size)</Label>
+                <Label htmlFor="high">Compresión Extrema (Tamaño Mínimo)</Label>
               </div>
             </RadioGroup>
           </div>
@@ -79,24 +79,24 @@ export default function CompressPage() {
         {processedFile ? (
            <Alert>
             <Download className="h-4 w-4" />
-            <AlertTitle>Success!</AlertTitle>
+            <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>
-              Your PDFs have been compressed.
+              Tus archivos PDF han sido comprimidos.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
                <Button>
                 <Download className="mr-2 h-4 w-4" />
-                Download Compressed Files
+                Descargar Archivos Comprimidos
               </Button>
               <Button variant="outline" onClick={reset}>
-                Compress More
+                Comprimir Más
               </Button>
             </div>
           </Alert>
         ) : (
           <Button onClick={handleCompress} disabled={isProcessing || files.length === 0}>
             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Compress PDFs
+            Comprimir PDFs
           </Button>
         )}
       </div>

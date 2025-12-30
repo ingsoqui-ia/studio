@@ -30,8 +30,8 @@ export default function MergePage() {
     if (files.length < 2) {
       toast({
         variant: 'destructive',
-        title: 'Not enough files',
-        description: 'Please upload at least two PDF files to merge.',
+        title: 'No hay suficientes archivos',
+        description: 'Por favor, sube al menos dos archivos PDF para unir.',
       });
       return;
     }
@@ -39,7 +39,7 @@ export default function MergePage() {
     setProcessedFile(null);
     // Simulate processing delay
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    setProcessedFile('merged_document.pdf');
+    setProcessedFile('documento_unido.pdf');
     setIsProcessing(false);
   };
 
@@ -50,8 +50,8 @@ export default function MergePage() {
 
   return (
     <ToolPageWrapper
-      title="Merge PDFs"
-      description="Combine multiple PDFs into a single, organized document. Upload your files and arrange them in the desired order."
+      title="Unir PDFs"
+      description="Combina múltiples PDFs en un solo documento organizado. Sube tus archivos y ordénalos en el orden deseado."
     >
       <div className="space-y-6">
         {!processedFile && (
@@ -60,7 +60,7 @@ export default function MergePage() {
 
         {files.length > 1 && !processedFile && (
           <div>
-            <h3 className="mb-2 font-semibold text-foreground">File Order</h3>
+            <h3 className="mb-2 font-semibold text-foreground">Orden de los Archivos</h3>
             <ul className="space-y-2">
               {files.map((file, index) => (
                 <li
@@ -99,24 +99,24 @@ export default function MergePage() {
         {processedFile ? (
           <Alert>
             <Download className="h-4 w-4" />
-            <AlertTitle>Success!</AlertTitle>
+            <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>
-              Your PDFs have been merged.
+              Tus PDFs han sido unidos.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
                <Button>
                 <Download className="mr-2 h-4 w-4" />
-                Download Merged PDF
+                Descargar PDF Unido
               </Button>
               <Button variant="outline" onClick={reset}>
-                Merge More
+                Unir Más
               </Button>
             </div>
           </Alert>
         ) : (
           <Button onClick={handleMerge} disabled={isProcessing || files.length < 2}>
             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Merge PDFs
+            Unir PDFs
           </Button>
         )}
       </div>

@@ -4,8 +4,8 @@ import { AppLayout } from '@/components/AppLayout';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'PDF Swiss Army Knife',
-  description: 'Your all-in-one toolkit for PDF manipulation.',
+  title: 'Navaja Suiza para PDF',
+  description: 'Tu conjunto de herramientas todo en uno para la manipulación de PDF.',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -25,16 +25,16 @@ export default function SplitPage() {
     if (files.length === 0) {
       toast({
         variant: 'destructive',
-        title: 'No file selected',
-        description: 'Please upload a PDF file to split.',
+        title: 'No se ha seleccionado ningún archivo',
+        description: 'Por favor, sube un archivo PDF para dividir.',
       });
       return;
     }
     if (splitMode === 'range' && (!range.from || !range.to)) {
       toast({
         variant: 'destructive',
-        title: 'Invalid range',
-        description: 'Please specify a valid page range.',
+        title: 'Rango no válido',
+        description: 'Por favor, especifica un rango de páginas válido.',
       });
       return;
     }
@@ -42,7 +42,7 @@ export default function SplitPage() {
     setIsProcessing(true);
     setProcessedFile(null);
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    setProcessedFile('split_documents.zip');
+    setProcessedFile('documentos_divididos.zip');
     setIsProcessing(false);
   };
   
@@ -54,8 +54,8 @@ export default function SplitPage() {
 
   return (
     <ToolPageWrapper
-      title="Split PDF"
-      description="Extract specific pages or convert every page of your PDF into a separate document."
+      title="Dividir PDF"
+      description="Extrae páginas específicas o convierte cada página de tu PDF en un documento separado."
     >
       <div className="space-y-6">
         {!processedFile && (
@@ -77,18 +77,18 @@ export default function SplitPage() {
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="range" id="range" />
-                <Label htmlFor="range">Split by range</Label>
+                <Label htmlFor="range">Dividir por rango</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="all" id="all" />
-                <Label htmlFor="all">Extract all pages</Label>
+                <Label htmlFor="all">Extraer todas las páginas</Label>
               </div>
             </RadioGroup>
             {splitMode === 'range' && (
               <div className="flex items-center gap-4">
                 <Input
                   type="number"
-                  placeholder="From page"
+                  placeholder="Desde la página"
                   value={range.from}
                   onChange={(e) => setRange({ ...range, from: e.target.value })}
                   disabled={isProcessing}
@@ -97,7 +97,7 @@ export default function SplitPage() {
                 <span className="text-muted-foreground">-</span>
                 <Input
                   type="number"
-                  placeholder="To page"
+                  placeholder="Hasta la página"
                   value={range.to}
                   onChange={(e) => setRange({ ...range, to: e.target.value })}
                   disabled={isProcessing}
@@ -111,24 +111,24 @@ export default function SplitPage() {
         {processedFile ? (
           <Alert>
             <Download className="h-4 w-4" />
-            <AlertTitle>Success!</AlertTitle>
+            <AlertTitle>¡Éxito!</AlertTitle>
             <AlertDescription>
-              Your PDF has been split.
+              Tu PDF ha sido dividido.
             </AlertDescription>
             <div className="mt-4 flex gap-2">
                <Button>
                 <Download className="mr-2 h-4 w-4" />
-                Download Split Files
+                Descargar Archivos Divididos
               </Button>
               <Button variant="outline" onClick={reset}>
-                Split Another
+                Dividir Otro
               </Button>
             </div>
           </Alert>
         ) : (
           <Button onClick={handleSplit} disabled={isProcessing || files.length === 0}>
             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Split PDF
+            Dividir PDF
           </Button>
         )}
       </div>

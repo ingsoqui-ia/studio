@@ -27,44 +27,44 @@ const tools: Tool[] = [
   {
     href: '/merge',
     icon: Combine,
-    title: 'Merge PDFs',
-    description: 'Combine multiple PDF files into one single document.',
+    title: 'Unir PDFs',
+    description: 'Combina múltiples archivos PDF en un solo documento.',
   },
   {
     href: '/split',
     icon: Split,
-    title: 'Split PDF',
-    description: 'Extract pages or create separate PDFs for each page.',
+    title: 'Dividir PDF',
+    description: 'Extrae páginas o crea PDFs separados para cada página.',
   },
   {
     href: '/compress',
     icon: FileMinus2,
-    title: 'Compress PDF',
-    description: 'Reduce file size while maintaining optimal quality.',
+    title: 'Comprimir PDF',
+    description: 'Reduce el tamaño del archivo manteniendo una calidad óptima.',
   },
   {
     href: '/sign',
     icon: Signature,
-    title: 'Sign PDF',
-    description: 'Add your digital or handwritten signature to documents.',
+    title: 'Firmar PDF',
+    description: 'Añade tu firma digital o manuscrita a los documentos.',
   },
   {
     href: '/convert',
     icon: FileImage,
-    title: 'Convert to TIF',
-    description: 'Transform PDF pages into high-quality TIF images.',
+    title: 'Convertir a TIF',
+    description: 'Transforma páginas de PDF en imágenes TIF de alta calidad.',
   },
   {
     href: '/secure',
     icon: Lock,
-    title: 'Secure PDF',
-    description: 'Encrypt and protect your PDFs with a strong password.',
+    title: 'Proteger PDF',
+    description: 'Encripta y protege tus PDFs con una contraseña segura.',
   },
   {
     href: '/batch-processing',
     icon: Workflow,
-    title: 'Batch Processing',
-    description: 'Automate tasks with custom workflows for multiple files.',
+    title: 'Procesamiento por Lotes',
+    description: 'Automatiza tareas con flujos de trabajo personalizados para múltiples archivos.',
   },
 ];
 
@@ -72,9 +72,9 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">PDF Swiss Army Knife</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Navaja Suiza para PDF</h1>
         <p className="text-muted-foreground">
-          Your all-in-one toolkit for PDF manipulation, right in your browser.
+          Tu conjunto de herramientas todo en uno para la manipulación de PDF, directamente en tu navegador.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

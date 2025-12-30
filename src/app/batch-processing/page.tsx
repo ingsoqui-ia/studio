@@ -25,11 +25,11 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 const formSchema = z.object({
   instructions: z.string().min(10, {
-    message: 'Instructions must be at least 10 characters long.',
+    message: 'Las instrucciones deben tener al menos 10 caracteres.',
   }),
   fileList: z
     .array(z.string())
-    .min(1, { message: 'Please upload at least one PDF file.' }),
+    .min(1, { message: 'Por favor, sube al menos un archivo PDF.' }),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -66,15 +66,15 @@ export default function BatchProcessingPage() {
       const res = await processBatch(data);
       setResult(res);
       toast({
-        title: 'Batch process completed!',
-        description: 'Check the results below.',
+        title: '¡Proceso por lotes completado!',
+        description: 'Revisa los resultados a continuación.',
       });
     } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'An error occurred',
+        title: 'Ocurrió un error',
         description:
-          error instanceof Error ? error.message : 'Please try again later.',
+          error instanceof Error ? error.message : 'Por favor, inténtalo de nuevo más tarde.',
       });
     } finally {
       setIsProcessing(false);
@@ -84,14 +84,14 @@ export default function BatchProcessingPage() {
   const copyLog = () => {
     if (result?.log) {
         navigator.clipboard.writeText(result.log);
-        toast({ title: 'Log copied to clipboard!' });
+        toast({ title: '¡Registro copiado al portapapeles!' });
     }
   }
 
   return (
     <ToolPageWrapper
-      title="Batch Processing"
-      description="Automate your document workflows by providing instructions to process multiple files at once."
+      title="Procesamiento por Lotes"
+      description="Automatiza tus flujos de trabajo de documentos proporcionando instrucciones para procesar múltiples archivos a la vez."
     >
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -101,7 +101,7 @@ export default function BatchProcessingPage() {
               name="fileList"
               render={() => (
                 <FormItem>
-                  <FormLabel>1. Upload Documents</FormLabel>
+                  <FormLabel>1. Sube tus Documentos</FormLabel>
                   <FormControl>
                     <FileDropzone
                       files={files}
@@ -119,10 +119,10 @@ export default function BatchProcessingPage() {
               name="instructions"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>2. Provide Instructions</FormLabel>
+                  <FormLabel>2. Proporciona Instrucciones</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="e.g., 'For all uploaded files, convert them to TIF, then sign them in the bottom right corner.'"
+                      placeholder="Ej: 'Para todos los archivos subidos, convertirlos a TIF, luego firmarlos en la esquina inferior derecha.'"
                       className="min-h-[120px] resize-y"
                       {...field}
                       disabled={isProcessing}
@@ -136,7 +136,7 @@ export default function BatchProcessingPage() {
 
           <Button type="submit" disabled={isProcessing}>
             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Start Batch Process
+            Iniciar Proceso por Lotes
           </Button>
         </form>
       </Form>
@@ -144,13 +144,13 @@ export default function BatchProcessingPage() {
       {result && (
         <Alert>
           <FileCheck2 className="h-4 w-4" />
-          <AlertTitle>Processing Complete</AlertTitle>
+          <AlertTitle>Procesamiento Completo</AlertTitle>
           <AlertDescription>
-            Your batch processing workflow has finished successfully.
+            Tu flujo de trabajo de procesamiento por lotes ha finalizado con éxito.
           </AlertDescription>
           <div className="mt-4 space-y-4">
             <div>
-              <h4 className="font-semibold">Processed Files:</h4>
+              <h4 className="font-semibold">Archivos Procesados:</h4>
               <ul className="list-inside list-disc text-sm text-muted-foreground">
                 {result.processedFiles.map((file, index) => (
                   <li key={index}>{file}</li>
@@ -159,10 +159,10 @@ export default function BatchProcessingPage() {
             </div>
             <div>
                 <div className="flex justify-between items-center mb-1">
-                    <h4 className="font-semibold">Processing Log:</h4>
+                    <h4 className="font-semibold">Registro de Procesamiento:</h4>
                     <Button variant="ghost" size="sm" onClick={copyLog}>
                         <Clipboard className="mr-2 h-4 w-4" />
-                        Copy
+                        Copiar
                     </Button>
                 </div>
               <ScrollArea className="h-40 w-full rounded-md border bg-secondary/50 p-3">
@@ -173,7 +173,7 @@ export default function BatchProcessingPage() {
             </div>
             <Button>
               <Download className="mr-2 h-4 w-4" />
-              Download All Processed Files
+              Descargar Todos los Archivos Procesados
             </Button>
           </div>
         </Alert>
