@@ -52,7 +52,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               className="flex items-center gap-2.5 rounded-lg px-2 py-1.5"
             >
               <Layers3 className="size-6 shrink-0 text-primary" />
-              <span className="font-semibold text-lg text-sidebar-foreground group-data-[collapsible=icon]:hidden">
+              <span className="text-lg font-semibold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
                 PDF Knife
               </span>
             </Link>
@@ -61,15 +61,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarMenu>
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
-                  <Link href={item.href} legacyBehavior passHref>
-                    <SidebarMenuButton
-                      isActive={pathname === item.href}
-                      tooltip={{ children: item.label, className: 'bg-primary' }}
-                    >
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === item.href}
+                    tooltip={{ children: item.label, className: 'bg-primary' }}
+                  >
+                    <Link href={item.href}>
                       <item.icon />
                       <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </Link>
+                    </Link>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
